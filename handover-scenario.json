@@ -1,0 +1,106 @@
+{
+  "contract": {
+    "sampler": "shared-1",
+    "stationWindow": [
+      21,
+      27
+    ],
+    "oneTest": true,
+    "routeA": "independent",
+    "routeB": "shared",
+    "A": {
+      "latestAt": 27,
+      "allowsLimited": true
+    },
+    "B": {
+      "latestAt": 28,
+      "needs": "full"
+    }
+  },
+  "before": [
+    {
+      "at": 18,
+      "kind": "shared-isolation",
+      "object": "shared",
+      "subject": "closed"
+    },
+    {
+      "at": 20,
+      "kind": "local-passage-confirmed",
+      "object": "independent",
+      "subject": "A"
+    },
+    {
+      "at": 20,
+      "kind": "prior-release-received",
+      "object": "desk",
+      "subject": "B"
+    },
+    {
+      "at": 21,
+      "kind": "sampler-returned",
+      "object": "shared-1",
+      "subject": "station"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 21,
+        "kind": "test-occupied",
+        "object": "shared-1",
+        "subject": "A"
+      },
+      {
+        "at": 25,
+        "kind": "point-sample-confirmed",
+        "object": "independent",
+        "subject": "A"
+      },
+      {
+        "at": 26,
+        "kind": "limited-open-accepted",
+        "object": "desk",
+        "subject": "A"
+      },
+      {
+        "at": 27,
+        "kind": "reopen-window-missed",
+        "object": "desk",
+        "subject": "B"
+      }
+    ],
+    [
+      {
+        "at": 21,
+        "kind": "test-occupied",
+        "object": "shared-1",
+        "subject": "B"
+      },
+      {
+        "at": 25,
+        "kind": "shared-passage-confirmed",
+        "object": "shared",
+        "subject": "B"
+      },
+      {
+        "at": 26,
+        "kind": "sample-confirmed",
+        "object": "shared",
+        "subject": "B"
+      },
+      {
+        "at": 27,
+        "kind": "prior-promise-reopened",
+        "object": "desk",
+        "subject": "B"
+      },
+      {
+        "at": 28,
+        "kind": "later-sample-request",
+        "object": "desk",
+        "subject": "A"
+      }
+    ]
+  ]
+}
